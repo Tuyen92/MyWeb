@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { latestRole } from '../data/experience';
 
@@ -17,6 +17,14 @@ const renderRich = (text) =>
 export default function ExperienceSheet({ open, item, index, total, onClose, onNavigate }) {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
+  // Các dự án (P.01, P.02...) đang được thu gọn: { [key]: true }. Mặc định mở hết.
+  const [collapsed, setCollapsed] = useState({});
+  const toggleProj = (key) => setCollapsed((c) => ({ ...c, [key]: !c[key] }));
+
+  // Đổi công ty / mở mục khác thì mở lại tất cả
+  useEffect(() => {
+    setCollapsed({});
+  }, [item, index]);
 
   // Esc to close sheet
   useEffect(() => {
@@ -166,35 +174,66 @@ export default function ExperienceSheet({ open, item, index, total, onClose, onN
                   <i>{nextSec()}</i>What I did
                 </h4>
                 <div className="xs-projects">
-                  {projects.map((p) => (
-                    <article className="xs-proj" key={`${p.role}-${p.name}`}>
-                      <header className="xs-proj-head">
-                        <div className="xs-proj-meta">
-                          <span className="mono xs-proj-n">P.{pad(pj++)}</span>
-                          {multiRole && <span className="mono xs-proj-role">{p.role}</span>}
+                  {projects.map((p) => {
+                    const key = `${p.role}-${p.name}`;
+                    const isCollapsed = !!collapsed[key];
+                    const n = pad(pj++);
+                    const hasMore = p.desc || p.tech?.length > 0;
+                    return (
+                      <article className={`xs-proj ${isCollapsed ? 'is-collapsed' : ''}`} key={key}>
+                        <header className="xs-proj-head">
+                          <div className="xs-proj-meta">
+                            <span className="mono xs-proj-n">P.{n}</span>
+                            {multiRole && <span className="mono xs-proj-role">{p.role}</span>}
+                            {/* nút thu gọn / mở rộng nội dung dự án */}
+                            <button
+                              type="button"
+                              className="xs-proj-toggle"
+                              onClick={() => toggleProj(key)}
+                              aria-expanded={!isCollapsed}
+                              aria-controls={`proj-body-${n}`}
+                              aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} P.${n}`}
+                            >
+                              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2 4.5l4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+                              </svg>
+                            </button>
+                          </div>
+                          <h5>{p.name}</h5>
+                          {hasMore && (
+                            <div className="xs-collapse xs-collapse--head" aria-hidden={isCollapsed}>
+                              <div>
+                                <div className="xs-proj-more">
+                                  {p.desc && <p>{p.desc}</p>}
+                                  {p.tech?.length > 0 && (
+                                    <ul className="xs-proj-tags">
+                                      {p.tech.map((t) => (
+                                        <li key={t} className="mono">
+                                          {t}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </header>
+                        <div className="xs-collapse" id={`proj-body-${n}`} aria-hidden={isCollapsed}>
+                          <div>
+                            <ul className="xs-list">
+                              {p.tasks.map((t, k) => (
+                                <li key={k}>
+                                  <span className="xs-dot" aria-hidden="true" />
+                                  <p>{renderRich(t)}</p>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
-                        <h5>{p.name}</h5>
-                        {p.desc && <p>{p.desc}</p>}
-                        {p.tech?.length > 0 && (
-                          <ul className="xs-proj-tags">
-                            {p.tech.map((t) => (
-                              <li key={t} className="mono">
-                                {t}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </header>
-                      <ul className="xs-list">
-                        {p.tasks.map((t, k) => (
-                          <li key={k}>
-                            <span className="xs-dot" aria-hidden="true" />
-                            <p>{renderRich(t)}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
+                      </article>
+                    );
+                  })}
                 </div>
               </section>
             )}

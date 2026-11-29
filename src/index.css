@@ -979,6 +979,10 @@ footer {
   .skill-pop::before {
     display: none;
   }
+  /* responsive: bỏ dòng "01 · 5 ITEMS" */
+  .skill-pop-head {
+    display: none;
+  }
 }
 
 /* ================= Contact card (floating, draggable) — retro-futuristic ================= */
@@ -1565,6 +1569,75 @@ a.cc-v:focus-visible {
 .xs-proj .xs-list li:first-child {
   padding-top: 0;
 }
+
+/* ---- Nút thu gọn / mở rộng từng dự án (P.01, P.02...) ---- */
+.xs-proj-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.xs-proj-toggle svg {
+  transition: transform 0.3s ease;
+  transform: rotate(180deg); /* đang mở: mũi tên chỉ lên (bấm để thu gọn) */
+}
+.xs-proj-toggle[aria-expanded="false"] svg {
+  transform: none; /* đang thu gọn: mũi tên chỉ xuống (bấm để mở) */
+}
+.xs-proj-toggle:hover,
+.xs-proj-toggle:focus-visible {
+  color: #fff;
+  border-color: var(--ag);
+  background: rgba(223, 230, 255, 0.1);
+}
+.xs-proj-toggle:focus-visible {
+  outline: 1px solid var(--ag);
+  outline-offset: 2px;
+}
+/* vùng nội dung thu gọn mượt bằng grid-template-rows 1fr → 0fr */
+.xs-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.35s ease, opacity 0.25s ease;
+}
+.xs-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.xs-proj-more {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.xs-proj.is-collapsed .xs-collapse {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.xs-proj.is-collapsed .xs-collapse--head {
+  margin-top: -10px; /* bù khoảng gap của header khi phần mô tả đã thu gọn */
+}
+.xs-proj {
+  transition: row-gap 0.35s ease;
+}
+.xs-proj.is-collapsed {
+  row-gap: 0; /* mobile: bỏ khoảng trống giữa header và danh sách đã thu gọn */
+}
+@media (prefers-reduced-motion: reduce) {
+  .xs-collapse,
+  .xs-proj,
+  .xs-proj-toggle svg {
+    transition: none;
+  }
+}
 /* ---- Achievements ---- */
 .xs-ach {
   list-style: none;
@@ -2096,29 +2169,38 @@ body:not(.loaded) .hero {
   .nav-toggle {
     display: flex;
   }
+  /* menu: ngăn kéo nền đen trượt từ phải sang, nút "=" / X luôn nằm trên cùng */
   nav .links {
-    position: absolute;
-    top: 100%;
-    left: 0;
+    position: fixed;
+    top: 0;
     right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 1;
+    width: 100%; /* full màn hình */
+    height: 100dvh;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
-    padding: 6px var(--pad) 18px;
-    background: rgba(0, 0, 0, 0.92);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-    opacity: 0;
+    padding: calc(84px + env(safe-area-inset-top, 0px)) var(--pad) 24px;
+    text-align: right; /* canh lề phải các mục menu */
+    background: #000; /* nền đen */
+    overflow-y: auto;
+    transform: translateX(100%);
     visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.4s;
   }
   nav .links.open {
-    opacity: 1;
+    transform: translateX(0);
     visibility: visible;
-    transform: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-toggle,
+  .nav-name,
+  .nav-time {
+    position: relative;
+    z-index: 2; /* header (tên, giờ, nút X) luôn nằm trên menu full màn hình */
   }
   nav .links a {
     padding: 16px 0;
@@ -2127,6 +2209,9 @@ body:not(.loaded) .hero {
   }
   nav .links a:last-of-type {
     border-bottom: 0;
+  }
+  nav .links span {
+    text-align: right; /* dấu ✦ cũng canh phải */
   }
   nav .dot {
     display: none;
@@ -2678,12 +2763,46 @@ body:not(.loaded) .hero {
   min-width: 140px;
 }
 @media (max-width: 860px) {
+  /* giữ 2 cột: trái = ảnh nhỏ + mã vạch + CV, phải = đoạn giới thiệu + danh sách */
   .xs-pf {
-    grid-template-columns: 1fr;
+    grid-template-columns: clamp(96px, 24vw, 150px) minmax(0, 1fr);
+    gap: clamp(16px, 3.5vw, 28px);
   }
   .xs-pf-id {
     position: static;
-    max-width: 200px;
+    max-width: none;
+  }
+  .xs-pf-id .pc-barcode {
+    height: 20px;
+    margin-top: 8px;
+  }
+  .xs-pf-id .pc-cv {
+    margin-top: 8px;
+  }
+  .xs-pf-id .pc-cv-label {
+    margin-top: 6px;
+    padding: 5px 0;
+  }
+  .xs-pf-intro {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 0;
+    font-size: clamp(12px, 2.1vw, 15px);
+    line-height: 1.7;
+  }
+  /* ảnh + đoạn giới thiệu nằm hàng trên; các mục 01, 02, 03... xuống hàng dưới,
+     chiếm full chiều ngang và canh lề trái thẳng theo mép trái của ảnh */
+  .xs-pf-main {
+    display: contents;
+  }
+  .xs-pf-id {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .xs-pf-grid {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: clamp(12px, 3vw, 24px);
   }
 }
 
