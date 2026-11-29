@@ -57,8 +57,17 @@ export default function ShootingStar() {
       if (e.target?.closest?.(IGNORE)) return;
       spawn();
     };
+    // Nút ✦ trên navbar phát sự kiện này (vì bấm trong navbar/button bị bỏ qua ở trên)
+    const onStar = () => {
+      if (!document.body.classList.contains('loaded')) return;
+      spawn();
+    };
     window.addEventListener('click', onClick);
-    return () => window.removeEventListener('click', onClick);
+    window.addEventListener('shoot-star', onStar);
+    return () => {
+      window.removeEventListener('click', onClick);
+      window.removeEventListener('shoot-star', onStar);
+    };
   }, []);
 
   return <div className="shoot-layer" ref={layer} aria-hidden="true" />;

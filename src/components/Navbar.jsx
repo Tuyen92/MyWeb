@@ -87,7 +87,20 @@ export default function Navbar({ name, links, onContact }) {
             </a>
           )
         )}
-        <span>✦</span>
+        {/* ✦ nhấp nháy: bấm để bắn một ngôi sao băng (cũng có thể bấm bất kỳ đâu trên nền) */}
+        <button
+          type="button"
+          className="nav-star"
+          aria-label="Make a shooting star"
+          onClick={() => window.dispatchEvent(new Event('shoot-star'))}
+        >
+          <span className="nav-star-icon" aria-hidden="true">
+            ✦
+          </span>
+          <span className="nav-star-tip" aria-hidden="true">
+            Click to summon a star and make a wish.
+          </span>
+        </button>
       </div>
     </nav>
   );
