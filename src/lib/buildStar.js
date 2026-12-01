@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeStarMaps } from './starMaps';
 
 /**
- * Ngôi sao 4 cánh chrome: cùng vật liệu và cùng cách xếp lớp tạo độ dày với chữ STERLING (buildText),
+ * Ngôi sao 4 cánh chrome: cùng vật liệu và cùng cách xếp lớp tạo độ dày với chữ (buildText),
  * nên khi đặt cùng môi trường phản chiếu (createEnvironment) hai vật thể trông cùng một chất liệu.
  */
 export function buildStar(opts) {

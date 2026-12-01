@@ -14,7 +14,7 @@ export const CONFIG = {
     ufo: asset('imgs/me.jpg'),
     cv: asset('docs/NGUYEN LE TUYEN CV.pdf'),
   },
-  text: 'STERLING',        // 3D text
+  text: 'TUYÊN',        // 3D text
   fontStyle: '700',
   fontFamily: '"Unbounded", sans-serif', // font Y2K
   puff: 22,                // độ phồng của chrome (lớn = nổi khối mạnh)
@@ -24,8 +24,6 @@ export const CONFIG = {
   tilt: -0.07,             // xoay cả khối (rad)
   ring: true,              // vòng elip mảnh quanh chữ
   name: 'TUYEN NGUYEN',
-  // Tên luân phiên ở mục Contact. Mỗi lần đổi tên sẽ kèm một font ngẫu nhiên trong aliasFonts
-  aliases: ['Nguyễn Lê Tuyên', 'Tuyen Nguyen Le', 'Sterling Nguyen'],
   // font: font-family | weight: độ đậm | style: 'italic' nếu cần
   // scale: nhân kích thước chữ (font càng hẹp thì để càng lớn, font rộng thì < 1)
   // spacing: letter-spacing (tuỳ chọn)

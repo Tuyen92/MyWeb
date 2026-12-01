@@ -34,8 +34,8 @@ export default function About({ onOpenProfile }) {
       <Reveal as="h2" className="mono">( About )</Reveal>
       <div className="about-row">
         <Reveal as="p" effect="tv" delay={100} className="intro-txt">
-        Hi, I'm Tuyen Nguyen, also known as <i>Sterling</i>.<br />
-        A Software Engineer with 4 years of experience, specializing in Python.<br />
+        Hi, I'm Tuyen Nguyen.<br />
+        A Software Engineer with 4 years of experience, specializing in Python, backend development.<br />
         </Reveal>
 
         <div className="about-figs">

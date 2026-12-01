@@ -6,7 +6,7 @@ import { buildStar } from '../lib/buildStar';
 
 /**
  * Ngôi sao 4 cánh chrome ở mục Contact.
- * Cùng tone mapping, môi trường phản chiếu và cách xoay theo chuột với chữ STERLING ở Hero3D.
+ * Cùng tone mapping, môi trường phản chiếu và cách xoay theo chuột với chữ ở Hero3D.
  * Chỉ vẽ khi đang nằm trong màn hình để không tốn GPU.
  */
 export default function ContactStar() {

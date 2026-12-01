@@ -2,7 +2,7 @@ import { boxBlur } from './boxBlur';
 
 /**
  * Ngôi sao 4 cánh lõm -> heightmap "thổi phồng" -> normal map.
- * Cùng cách làm với buildText (chữ STERLING) nên khi đặt vào scene với cùng vật liệu chrome
+ * Cùng cách làm với buildText nên khi đặt vào scene với cùng vật liệu chrome
  * và cùng môi trường phản chiếu, hai vật thể có chất liệu giống nhau.
  *
  * Chỉ dùng canvas 2D, không phụ thuộc three.
